@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masr Cafe Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: linear-gradient(135deg,#2c3e50,#4ca1af); color: #fff; }
+
+    header {
+      text-align: center;
+      padding: 25px 10px;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 { font-size: 28px; }
+    header p { font-size: 14px; opacity: 0.8; }
+
+    .tabs {
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+      padding: 10px;
+      justify-content: center;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .tab {
+      padding: 10px 15px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .tab.active, .tab:hover {
+      background: #f39c12;
+      color: #000;
+    }
+
+    .section {
+      display: none;
+      padding: 20px;
+      animation: fade 0.4s ease;
+    }
+
+    .section.active { display: block; }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .item {
+      background: rgba(255,255,255,0.1);
+      margin-bottom: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      transition: 0.3s;
+    }
+
+    .item:hover {
+      transform: scale(1.02);
+      background: rgba(255,255,255,0.2);
+    }
+
+    .price { color: #f1c40f; font-weight: bold; }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    @media (max-width:600px) {
+      header h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>☕ مصر كافيه</h1>
+  <p>العنوان: شارع النيل، الجيزة - مصر</p>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="showSection('hot')">مشروبات ساخنة</div>
+  <div class="tab" onclick="showSection('cold')">مشروبات باردة</div>
+  <div class="tab" onclick="showSection('fresh')">عصائر فريش</div>
+  <div class="tab" onclick="showSection('dessert')">حلويات</div>
+</div>
+
+<div id="hot" class="section active">
+  <div class="item"><span>قهوة تركي</span><span class="price">25 جنيه</span></div>
+  <div class="item"><span>قهوة فرنساوي</span><span class="price">30 جنيه</span></div>
+  <div class="item"><span>نسكافيه</span><span class="price">28 جنيه</span></div>
+  <div class="item"><span>كابتشينو</span><span class="price">35 جنيه</span></div>
+  <div class="item"><span>لاتيه</span><span class="price">40 جنيه</span></div>
+  <div class="item"><span>شاي</span><span class="price">15 جنيه</span></div>
+</div>
+
+<div id="cold" class="section">
+  <div class="item"><span>آيس كوفي</span><span class="price">40 جنيه</span></div>
+  <div class="item"><span>آيس لاتيه</span><span class="price">45 جنيه</span></div>
+  <div class="item"><span>ميلك شيك شوكولاتة</span><span class="price">50 جنيه</span></div>
+  <div class="item"><span>ميلك شيك فانيليا</span><span class="price">50 جنيه</span></div>
+</div>
+
+<div id="fresh" class="section">
+  <div class="item"><span>مانجو</span><span class="price">35 جنيه</span></div>
+  <div class="item"><span>فراولة</span><span class="price">30 جنيه</span></div>
+  <div class="item"><span>برتقال</span><span class="price">25 جنيه</span></div>
+  <div class="item"><span>جوافة</span><span class="price">30 جنيه</span></div>
+</div>
+
+<div id="dessert" class="section">
+  <div class="item"><span>تشيز كيك</span><span class="price">60 جنيه</span></div>
+  <div class="item"><span>براونيز</span><span class="price">50 جنيه</span></div>
+  <div class="item"><span>كيك شوكولاتة</span><span class="price">55 جنيه</span></div>
+</div>
+
+<footer>
+  © 2026 Masr Cafe - All Rights Reserved
+</footer>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
